@@ -1,0 +1,38 @@
+{
+  "name": "event-service",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "services/event-service/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/services/event-service/dist"],
+      "options": {
+        "command": "tsc -p services/event-service/tsconfig.json",
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "options": {
+        "command": "node services/event-service/dist/index.js",
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "echo \"No ESLint configured for event-service\"",
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "docker-build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker build -f services/event-service/Dockerfile -t moonshot-event-service .",
+        "cwd": "{workspaceRoot}"
+      }
+    }
+  }
+}

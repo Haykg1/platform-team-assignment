@@ -1,0 +1,14 @@
+{
+  "name": "@moonshot/event-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "dependencies": {
+    "@aws-sdk/client-sqs": "^3.721.0",
+    "ioredis": "^5.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2"
+  }
+}

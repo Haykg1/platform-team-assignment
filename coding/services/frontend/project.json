@@ -1,0 +1,37 @@
+{
+  "name": "frontend",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "services/frontend/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/services/frontend/.next"],
+      "options": {
+        "command": "npx next build",
+        "cwd": "services/frontend"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx next dev",
+        "cwd": "services/frontend"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "echo \"No ESLint configured for frontend\"",
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "docker-build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker build -f services/frontend/Dockerfile -t moonshot-frontend .",
+        "cwd": "{workspaceRoot}"
+      }
+    }
+  }
+}
